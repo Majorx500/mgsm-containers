@@ -12,17 +12,17 @@ RUN apt-get update && apt-get install -y jq wget curl gosu
 
 EXPOSE 25565/tcp 25565/udp
 
-COPY ./entrypoint.sh /opt/pmcserver/
+COPY ./entrypoint.sh /opt/server/
 
 
 VOLUME /data
 
 
-RUN groupadd -r mgsm -g $GID  && useradd -ms /bin/bash -g mgsm -u $UID mgsm && chmod -R a+rw /opt/pmcserver
+RUN groupadd -r mgsm -g $GID  && useradd -ms /bin/bash -g mgsm -u $UID mgsm && chmod -R a+rw /opt/server
 
 WORKDIR /data
 
-ENTRYPOINT [ "/opt/pmcserver/entrypoint.sh" ]
+ENTRYPOINT [ "/opt/server/entrypoint.sh" ]
 
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 CMD nc -z 127.0.0.1 25565 || exit 1
 
