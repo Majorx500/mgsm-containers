@@ -3,7 +3,7 @@
 # $1 -- gameversion $2 -- gamedir
 base_dir=./
 JAVA_ARGS="java"
-if [[ -e "$MEMORY_SIZE" ]]; then
+if [[ -v MEMORY_SIZE ]]; then
 
   JAVA_ARGS="$JAVA_ARGS -Xms$MEMORY_SIZE -Xmx$MEMORY_SIZE"
 fi
