@@ -16,7 +16,7 @@ COPY ./entrypoint.sh /opt/server/
 
 VOLUME /data
 
-RUN groupadd -r mgsm -g $PGID  && useradd -ms /bin/bash -g mgsm -u $PUID mgsm && chmod -R a+rw /opt/server && chmod -R a+rw /data
+RUN groupadd -r mgsm -g $PGID  && useradd -ms /bin/bash -g mgsm -u $PUID mgsm && chmod -R a+rw /opt/server
 
 WORKDIR /data
 
