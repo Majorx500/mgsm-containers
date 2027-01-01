@@ -1,5 +1,7 @@
 #!/bin/bash
 
+
+
 # $1 -- gameversion $2 -- gamedir
 base_dir=./
 JAVA_ARGS="java"
@@ -19,9 +21,13 @@ if [[ ! -f $base_dir/fabricmc.jar ]]; then
   echo "stop" | "$JAVA_ARGS" -jar fabricmc.jar -nogui
 fi
 
-if [[ ! $(id -u) -eq $UID ]]; then
+if [[ ! $(id -u) -eq $PUID ]]; then
+  if [[ $(id -u) -eq 0 ]]; then
+    groupmod -o -g "$PGID" mgsm
+    usermod  -o -u "$PUID" mgsm
+    chown -vR "$PUID:$PGID" /data
+  fi
   JAVA_ARGS="gosu mgsm:mgsm $JAVA_ARGS"
-  chown -vR $UID:$GID /data
 fi
 
 exec $JAVA_ARGS -jar fabricmc.jar -nogui

@@ -1,7 +1,7 @@
 FROM eclipse-temurin:21-jdk
 
-ENV UID=9201
-ENV GID=9201
+ENV PUID=9201
+ENV PGID=9201
 
 ENV GAME_VERSION="1.21.10"
 
@@ -16,7 +16,7 @@ COPY ./entrypoint.sh /opt/server/
 
 VOLUME /data
 
-RUN groupadd -r mgsm -g $GID  && useradd -ms /bin/bash -g mgsm -u $UID mgsm && chmod -R a+rw /opt/server
+RUN groupadd -r mgsm -g $PGID  && useradd -ms /bin/bash -g mgsm -u $PUID mgsm && chmod -R a+rw /opt/server && chmod -R a+rw /data
 
 WORKDIR /data
 
